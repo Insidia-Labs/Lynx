@@ -17,7 +17,6 @@ def test_defaults() -> None:
 
 def test_environment_overrides_the_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("LYNX_TOOL_NAME", "Lynx CI")
-    monkeypatch.setenv("LYNX_INFORMATION_URI", "https://example.test")
     monkeypatch.setenv("LYNX_REPORTED_STATES", '["proven", "corroborated", "candidate"]')
 
     settings = Settings()
