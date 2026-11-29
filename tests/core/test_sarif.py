@@ -4,15 +4,9 @@ from typing import Any
 import pytest
 
 from lynx.config import Settings
-from lynx.core.findings import (
-    Finding,
-    FindingState,
-    LiveLocation,
-    Severity,
-    SourceLocation,
-    TraceStep,
-)
+from lynx.core.findings import Finding, LiveLocation, SourceLocation, TraceStep
 from lynx.core.sarif import to_sarif
+from lynx.enums import FindingState, Severity
 
 
 def _finding(**overrides: object) -> Finding:

@@ -18,11 +18,12 @@ from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 
-from lynx.core.findings import Confidence, Finding, FindingState, Severity
+from lynx.core.findings import Finding
 from lynx.detectors import DetectorRun
 from lynx.engine.nodes.prepare import DETECTORS, run_detector
 from lynx.engine.nodes.report import report
 from lynx.engine.state import RunState
+from lynx.enums import Confidence, FindingState, Severity
 
 type RunGraph = CompiledStateGraph[RunState, None, RunState, RunState]
 

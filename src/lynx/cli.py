@@ -12,17 +12,12 @@ from langchain_core.runnables import RunnableConfig
 
 from lynx import __version__
 from lynx.agent.models import check_tool_calling
-from lynx.config import (
-    EXIT_CHECK_FAILED,
-    EXIT_FINISHED,
-    EXIT_NOT_FINISHED,
-    ModelSpec,
-    settings,
-)
+from lynx.config import ModelSpec, settings
 from lynx.core.mask import mask_text
 from lynx.detectors import DetectorRun
 from lynx.engine.graph import build_graph, new_run_id, open_checkpointer
 from lynx.engine.state import RunState
+from lynx.enums import ExitCode
 
 DEFAULT_SARIF = Path("lynx.sarif")
 
@@ -55,7 +50,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _doctor()
     if args.command != "scan":
         parser.print_help()
-        return EXIT_FINISHED
+        return ExitCode.EXIT_FINISHED
     if args.resume:
         if args.path or args.sarif:
             parser.error("--resume takes no folder or --sarif; the scan keeps its own")
@@ -68,7 +63,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 def _scan(source: Path, sarif: Path) -> int:
     if not source.is_dir():
         print(f"lynx: {source} isn't a folder", file=sys.stderr)
-        return EXIT_NOT_FINISHED
+        return ExitCode.EXIT_NOT_FINISHED
     run_id = new_run_id()
     print(f"run {run_id}: scanning {source}", file=sys.stderr)
     return _run(run_id, RunState(source=source.resolve(), sarif=sarif.resolve(), runs=[]))
@@ -85,18 +80,18 @@ def _run(run_id: str, start: RunState | None) -> int:
         graph = build_graph(checkpointer)
         if start is None and not graph.get_state(config).values:
             print(f"lynx: no saved run {run_id}", file=sys.stderr)
-            return EXIT_NOT_FINISHED
+            return ExitCode.EXIT_NOT_FINISHED
         try:
             with _sigterm_as_interrupt():
                 for update in graph.stream(start, config, stream_mode="updates"):
                     _print_progress(update)
         except KeyboardInterrupt:
             print(f"lynx: interrupted; resume with: lynx scan --resume {run_id}", file=sys.stderr)
-            return EXIT_NOT_FINISHED
+            return ExitCode.EXIT_NOT_FINISHED
         state = graph.get_state(config).values
     print(f"report: {state['sarif']}", file=sys.stderr)
     finished = any(run.status == "complete" for run in state["runs"])
-    return EXIT_FINISHED if finished else EXIT_NOT_FINISHED
+    return ExitCode.EXIT_FINISHED if finished else ExitCode.EXIT_NOT_FINISHED
 
 
 @contextmanager
@@ -132,7 +127,7 @@ def _doctor() -> int:
         verdict = problems[spec] or "ok, calls tools"
         # Masked, as a URL or a provider's error message can carry a credential.
         print(mask_text(f"{role}: {spec.provider} {spec.name}{where}: {verdict}"))
-    return EXIT_CHECK_FAILED if any(problems.values()) else EXIT_FINISHED
+    return ExitCode.EXIT_CHECK_FAILED if any(problems.values()) else ExitCode.EXIT_FINISHED
 
 
 def _summary(run: DetectorRun) -> str:

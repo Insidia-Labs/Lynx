@@ -10,14 +10,9 @@ from collections.abc import Iterable, Sequence
 from typing import Any
 
 from lynx.config import SARIF_SCHEMA, SARIF_VERSION, SOURCE_ROOT, settings
-from lynx.core.findings import (
-    Finding,
-    LiveLocation,
-    Severity,
-    SourceLocation,
-    TraceStep,
-)
+from lynx.core.findings import Finding, LiveLocation, SourceLocation, TraceStep
 from lynx.core.mask import mask_secrets
+from lynx.enums import Severity
 
 type Json = dict[str, Any]
 

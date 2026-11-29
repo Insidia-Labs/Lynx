@@ -12,9 +12,10 @@ from pathlib import Path
 from typing import Any
 
 from lynx.config import settings
-from lynx.core.findings import Finding, FindingState, Severity, SourceLocation
+from lynx.core.findings import Finding, SourceLocation
 from lynx.core.process import run_tool
 from lynx.detectors import DetectorRun, failure_reason, relative_path, rule_id
+from lynx.enums import FindingState, Severity
 
 NAME = "osv-scanner"
 _FOUND_NOTHING = 0

@@ -5,8 +5,8 @@ from pathlib import Path
 import pytest
 
 from lynx.config import Settings
-from lynx.core.findings import FindingState, Severity
 from lynx.detectors.gitleaks import run_gitleaks
+from lynx.enums import FindingState, Severity
 
 FLAG = "--report-path"
 

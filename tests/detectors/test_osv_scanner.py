@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from lynx.core.findings import FindingState, Severity
 from lynx.detectors.osv_scanner import run_osv_scanner
+from lynx.enums import FindingState, Severity
 
 FLAG = "--output-file"
 

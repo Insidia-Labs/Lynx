@@ -1,15 +1,8 @@
 import pytest
 from pydantic import ValidationError
 
-from lynx.core.findings import (
-    Confidence,
-    Finding,
-    FindingState,
-    Needle,
-    Severity,
-    SourceLocation,
-    TraceStep,
-)
+from lynx.core.findings import Finding, Needle, SourceLocation, TraceStep
+from lynx.enums import Confidence, FindingState, Severity
 
 
 def _finding(**overrides: object) -> Finding:
