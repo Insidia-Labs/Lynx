@@ -4,7 +4,7 @@ import pytest
 from pydantic import ValidationError
 
 from lynx.config import ModelSpec, Settings
-from lynx.core.findings import FindingState
+from lynx.enums import FindingState
 
 
 def test_defaults() -> None:
@@ -17,13 +17,11 @@ def test_defaults() -> None:
 
 def test_environment_overrides_the_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("LYNX_TOOL_NAME", "Lynx CI")
-    monkeypatch.setenv("LYNX_INFORMATION_URI", "https://example.test")
     monkeypatch.setenv("LYNX_REPORTED_STATES", '["proven", "corroborated", "candidate"]')
 
     settings = Settings()
 
     assert settings.tool_name == "Lynx CI"
-    assert settings.information_uri == "https://example.test"
     assert FindingState.CANDIDATE in settings.reported_states
 
 

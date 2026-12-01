@@ -5,22 +5,14 @@ from pathlib import Path
 import pytest
 from langchain_core.runnables import RunnableConfig
 
-from lynx.core.findings import (
-    Confidence,
-    Finding,
-    FindingState,
-    LiveLocation,
-    Needle,
-    Severity,
-    SourceLocation,
-    TraceStep,
-)
+from lynx.core.findings import Finding, LiveLocation, Needle, SourceLocation, TraceStep
 from lynx.core.process import ToolRun
 from lynx.detectors import DetectorRun
 from lynx.engine import graph
 from lynx.engine.graph import build_graph, new_run_id, open_checkpointer
 from lynx.engine.nodes.prepare import DETECTORS
 from lynx.engine.state import RunState
+from lynx.enums import Confidence, FindingState, Severity
 
 CONFIG: RunnableConfig = {"configurable": {"thread_id": "run-1"}}
 

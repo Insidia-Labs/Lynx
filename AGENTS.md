@@ -8,24 +8,25 @@ opens verified fixes. It is Python 3.14, built on LangGraph, and licensed GPL-3.
 
 ```
 src/lynx/
-  cli.py        the `lynx` command
-  config.py     format constants and `LYNX_*` settings (see .env.example)
-  core/         scope, masking, sandboxed subprocesses, findings schema, run store, reports
-  engine/       the LangGraph run graph; nodes/ has one module per stage
-  agent/        the investigate subgraph, tool rails, chat models; tools/ has the core tools
-  codegraph/    wrapper over Taylon's code-graph index
-  detectors/    Detector interface and adapters
-  proof/        proof gate; provers/ runs mature tools with fixed settings
-  fixer/        fix agent and verifier; emit/ opens change requests
-  sandbox/      run containers and the egress proxy
-  ai/           AI agent and LLM-app testing
-  baseline/     baselines, backlog, fingerprints, new-vs-existing comparison
-  agents/       custom agent.yaml schema and builder
-  memory/       MEMORY.md notes
-  mcp/          MCP server
-  skills/       first-party SKILL.md folders
-tests/          unit and integration tests
-docs/design/    one page per design decision
+  cli.py          the `lynx` command
+  config.py       format constants and `LYNX_*` settings (see .env.example)
+  enums.py        exit codes, and the finding states, severities and confidence
+  core/           scope, masking, sandboxed subprocesses, findings schema, run store, reports
+  engine/         the LangGraph run graph; nodes/ has one module per stage
+  agent/          the investigate subgraph, tool rails, chat models; tools/ has the core tools
+  codegraph/      wrapper over Taylon's code-graph index
+  detectors/      Detector interface and adapters
+  proof/          proof gate; provers/ runs mature tools with fixed settings
+  fixer/          fix agent and verifier; emit/ opens change requests
+  sandbox/        run containers and the egress proxy
+  ai/             AI agent and LLM-app testing
+  baseline/       baselines, backlog, fingerprints, new-vs-existing comparison
+  custom_agents/  custom agent.yaml schema and builder
+  memory/         MEMORY.md notes
+  mcp/            MCP server
+  skills/         first-party SKILL.md folders
+tests/            unit and integration tests
+docs/design/      one page per design decision
 ```
 
 ## Evaluation

@@ -16,17 +16,11 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-from lynx.core.findings import FindingState
+from lynx.enums import FindingState
 
 SARIF_SCHEMA = "https://json.schemastore.org/sarif-2.1.0.json"
 SARIF_VERSION = "2.1.0"
 SOURCE_ROOT = "%SRCROOT%"
-
-# Exit codes follow the Test Suite contract: 0 whenever a scan finished, whatever it
-# found; non-zero only when it didn't (a partial scan still finished).
-EXIT_FINISHED = 0
-EXIT_NOT_FINISHED = 2
-EXIT_CHECK_FAILED = 1  # `lynx doctor` found a problem
 
 # `lynx doctor` asks each model for one tool call. Only the tokens it generates are
 # billed, so the cap leaves room for thinking at no cost.

@@ -4,31 +4,11 @@ Findings are immutable. Every finding starts as a candidate; only the proof gate
 (`lynx.proof`) and the fix verifier move it to corroborated, proven or refuted.
 """
 
-from enum import StrEnum
 from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-
-class FindingState(StrEnum):
-    CANDIDATE = "candidate"
-    CORROBORATED = "corroborated"
-    PROVEN = "proven"
-    REFUTED = "refuted"
-
-
-class Severity(StrEnum):
-    CRITICAL = "critical"
-    HIGH = "high"
-    MEDIUM = "medium"
-    LOW = "low"
-    INFO = "info"
-
-
-class Confidence(StrEnum):
-    HIGH = "high"
-    MEDIUM = "medium"
-    LOW = "low"
+from lynx.enums import Confidence, FindingState, Severity
 
 
 class _Frozen(BaseModel):

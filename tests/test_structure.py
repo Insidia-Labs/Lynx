@@ -18,7 +18,7 @@ PACKAGES = [
     "lynx.sandbox",
     "lynx.ai",
     "lynx.baseline",
-    "lynx.agents",
+    "lynx.custom_agents",
     "lynx.memory",
     "lynx.mcp",
 ]
