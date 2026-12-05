@@ -11,6 +11,7 @@ from langchain_core.exceptions import (
     ModelAuthenticationError,
     ModelConnectionError,
     ModelError,
+    ModelInvalidRequestError,
     ModelNotFoundError,
     ModelPermissionDeniedError,
     ModelRateLimitError,
@@ -35,6 +36,7 @@ _PROBLEMS: tuple[tuple[type[ModelError], str], ...] = (
     (ModelRateLimitError, "rate limited; try again in a minute"),
     (ModelTimeoutError, "no answer within {timeout} seconds"),
     (ModelConnectionError, "couldn't reach the API"),
+    (ModelInvalidRequestError, "the API rejected the request as invalid"),
 )
 
 
