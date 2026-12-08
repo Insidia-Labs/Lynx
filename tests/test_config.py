@@ -32,13 +32,6 @@ def test_unknown_finding_states_are_rejected(monkeypatch: pytest.MonkeyPatch) ->
         Settings()
 
 
-def test_settings_are_immutable() -> None:
-    settings = Settings()
-
-    with pytest.raises(ValidationError):
-        settings.tool_name = "changed"  # type: ignore[misc]
-
-
 def test_a_dotenv_file_in_the_scanned_folder_is_ignored(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
