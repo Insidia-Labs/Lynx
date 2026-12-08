@@ -31,6 +31,7 @@ def test_unknown_finding_states_are_rejected(monkeypatch: pytest.MonkeyPatch) ->
     with pytest.raises(ValidationError):
         Settings()
 
+
 def test_a_dotenv_file_in_the_scanned_folder_is_ignored(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
